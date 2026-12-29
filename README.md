@@ -35,6 +35,10 @@ node scripts/demo.mjs sample --out "$HOME/Movies"
 
 For your own screenshots, put [a manifest](skills/screenbooth-demo/assets/steps.json) beside approved PNGs. Run `node scripts/demo.mjs stills /absolute/path/steps.json --out "$HOME/Movies"`. Each run creates a new private folder in an existing directory. The screenshot workflow accepts at most 60 seconds, including on Pro.
 
+## Connect an MCP client
+
+The optional [local stdio server](mcp/README.md) exposes a small set of Screen Booth tools. It supports the sample, approved screenshots, revision-checked edits and verified delivery. It requires a separate setup. You can use the skill on its own.
+
 ## Request a recipe
 
 [Ask for a fictional walkthrough example](https://github.com/nanoleaps/screenbooth-skills/issues/new?template=recipe.yml) using the public form. Keep all project files, links and personal details out of the request. Automated tools read the selections for human review. Close the issue to withdraw.

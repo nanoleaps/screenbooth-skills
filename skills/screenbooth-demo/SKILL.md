@@ -13,6 +13,10 @@ Use Node 22+ on Apple silicon with macOS 15+. Resolve paths from this SKILL.md. 
 4. Read the result JSON. A successful run gives a new folder containing the project, MP4, contact sheet, review page and PR draft. Inspect the sheet and the important video frames. Verify the claims against the app and check privacy, caption timing, cursor placement and framing. Fix issues in a fresh run. File checks alone cannot establish that a feature works.
 5. Return local links to the movie, editable project, preview and draft with the duration, what passed, what you saw and what remains for human review. If blocked, report the failing step and smallest fix. Never pass off a sample as the user's change. Do not upload, post, push, add attribution or edit the user's README without permission. For requested attribution, append `--credit` to the render command or use [this optional line](references/browser.md#sharing).
 
+## When a Screen Booth MCP server is already connected
+
+Use the existing tools if they match the request. Start with `screenbooth_doctor`. For the sample use `screenbooth_sample`. For approved screenshots use `screenbooth_walkthrough` only when the user has configured a dedicated input folder. Supply the title and steps. Keep the returned project handle in this session. Use `screenbooth_inspect` before editing, validate with `screenbooth_edit`, apply the approved changes to a copy, then run `screenbooth_deliver`. Review the result as above. Never enable live capture or change client settings merely to satisfy a screenshot request. Live agent capture requires a separate development build.
+
 ## Try the fictional project
 
 ```sh

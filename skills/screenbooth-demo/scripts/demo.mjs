@@ -10,7 +10,7 @@ import { collect } from './browser.mjs';
 const exec = promisify(execFile);
 const app = '/Applications/Screen Booth.app';
 const assets = fileURLToPath(new URL('../assets/', import.meta.url));
-const bin = join(app, 'Contents/MacOS/screenboothctl');
+export const bin = join(app, 'Contents/MacOS/screenboothctl');
 const download = 'https://screenbooth.app/download';
 const ownPath = fileURLToPath(import.meta.url);
 const save = (file, data) => writeFile(file, data, { flag: 'wx', mode: 0o600 });
