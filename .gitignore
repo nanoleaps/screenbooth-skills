@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.playwright/
+output/
+*.screenbooth/
+*.mp4
+*.webm
+.env*

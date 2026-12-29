@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "title": "Find my launch tasks",
+  "steps": [
+    {"image":"all.png","seconds":2.75,"caption":"Which launch tasks are mine?","click":{"x":318,"y":279}},
+    {"image":"mine.png","seconds":4.25,"caption":"Two tasks left for Alex.","click":{"x":166,"y":279}},
+    {"image":"restored.png","seconds":3,"caption":"Back to all five in one click."}
+  ]
+}

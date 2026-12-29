@@ -1,0 +1,10 @@
+{
+  "title": "Check the release queue",
+  "viewport": {"width":1360, "height":900},
+  "steps": [
+    {"expect":[{"selector":"#count","text":"0"}],"caption":"Start with an empty board.","click":"#load","wide":true},
+    {"expect":[{"selector":"#count","text":"5"},{"selector":"#rows .row","count":5}],"caption":"There are five issues. Which are mine?","click":"#mine","focus":"#rows"},
+    {"expect":[{"selector":"#count","text":"2"},{"selector":"#rows .row","count":2},{"selector":"#rows .id:first-child","count":2}],"caption":"Both of my tasks are here.","click":"#all","wide":true},
+    {"expect":[{"selector":"#count","text":"5"},{"selector":"#rows .row","count":5}],"caption":"One click restores the team view."}
+  ]
+}

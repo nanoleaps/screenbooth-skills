@@ -1,0 +1,4 @@
+interface:
+  display_name: "Screen Booth Demo"
+  short_description: "Make an editable walkthrough from a tested change"
+  default_prompt: "Use $screenbooth-demo to make a short verified video of my latest change on this Mac."
