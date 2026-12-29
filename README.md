@@ -35,6 +35,10 @@ node scripts/demo.mjs sample --out "$HOME/Movies"
 
 For your own screenshots, put [a manifest](skills/screenbooth-demo/assets/steps.json) beside approved PNGs. Run `node scripts/demo.mjs stills /absolute/path/steps.json --out "$HOME/Movies"`. Each run creates a new private folder in an existing directory. The screenshot workflow accepts at most 60 seconds, including on Pro.
 
+## Request a recipe
+
+[Ask for a fictional walkthrough example](https://github.com/nanoleaps/screenbooth-skills/issues/new?template=recipe.yml) using the public form. Keep all project files, links and personal details out of the request. Automated tools read the selections for human review. Close the issue to withdraw.
+
 ## Verify a checkout
 
 Run `node --test test/*.test.mjs` at the repository root. For the browser tests, install [the locked dependencies](skills/screenbooth-demo/references/browser.md) first and set `TEST_BROWSER=1`. Set `TEST_MAC` to a private empty directory to run the signed app integration test too. It exercises the fictional board, checks the exported video, repeats the workflow and deliberately breaks a filter.

@@ -96,11 +96,16 @@ test(
   { skip: !process.env.TEST_MAC },
   async (t) => {
     const out = await mkdtemp(join(process.env.TEST_MAC, 'end-to-end-'));
-    let broken = false;
+    let broken = false,
+      moved = false;
     const local = await serve((req, res) => {
       res.setHeader('Content-Type', 'text/html');
       res.end(
-        broken ? html.replace('mine.onclick = () => show(true)', 'mine.onclick = () => show(false)') : html,
+        broken
+          ? html.replace("row[2] === 'Alex Lin'", "row[2] === 'Mia Chen'")
+          : moved
+            ? html.replace('Assigned to me', 'My assigned tasks in this sprint')
+            : html,
       );
     });
     t.after(() => local.close());
@@ -108,11 +113,18 @@ test(
     const run = await makeDemo(job);
     assert.equal(run.passed, true);
     assert.doesNotMatch(await readFile(run.draft, 'utf8'), /Made with \[Screen Booth\]/);
+    moved = true;
+    const again = await makeDemo(job);
+    assert.equal(again.passed, true);
+    assert.notEqual(again.movie, run.movie);
+    const click = async (result) =>
+      JSON.parse(await readFile(join(result.project, '..', 'steps.json'))).steps[1].click;
+    assert.notDeepEqual(await click(run), await click(again));
     const still = await makeDemo({ mode: 'stills', input: asset('steps.json'), out, credit: true });
     assert.notEqual(still.movie, run.movie);
     assert.match(await readFile(still.draft, 'utf8'), /Made with \[Screen Booth\]/);
     broken = true;
     await assert.rejects(makeDemo(job), /Step 3 failed/);
-    assert.equal((await readdir(out)).length, 2);
+    assert.equal((await readdir(out)).length, 3);
   },
 );

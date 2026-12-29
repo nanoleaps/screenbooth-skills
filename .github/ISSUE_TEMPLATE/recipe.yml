@@ -1,0 +1,49 @@
+name: Request a walkthrough recipe
+description: Ask for a fictional step-by-step example for a specific task.
+title: "Walkthrough recipe request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue and your GitHub username will be public. Use the choices below only.
+        Do not attach media, code, customer details, credentials, contact information or project links.
+        Screen Booth reads these requests with automated tools to prepare examples for human review.
+        Close the issue to withdraw your request. A reply is not guaranteed.
+  - type: dropdown
+    id: task
+    attributes:
+      label: Walkthrough type
+      options:
+        - Pull request demo
+        - Launch video
+        - Training video
+        - Edit a QuickTime movie
+    validations:
+      required: true
+  - type: dropdown
+    id: mac
+    attributes:
+      label: Mac compatibility
+      options:
+        - Apple silicon with macOS 15 or later
+        - Unsure
+        - Other hardware
+    validations:
+      required: true
+  - type: dropdown
+    id: length
+    attributes:
+      label: Delivery
+      options:
+        - Up to 60 seconds
+        - Longer than one minute
+        - Source resolution above 1080p
+    validations:
+      required: true
+  - type: checkboxes
+    id: request
+    attributes:
+      label: Permission
+      options:
+        - label: I request a fictional example in this public issue.
+          required: true

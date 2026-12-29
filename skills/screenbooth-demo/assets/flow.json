@@ -1,10 +1,111 @@
 {
   "title": "Check the release queue",
-  "viewport": {"width":1360, "height":900},
+  "viewport": {
+    "width": 1360,
+    "height": 900
+  },
   "steps": [
-    {"expect":[{"selector":"#count","text":"0"}],"caption":"Start with an empty board.","click":"#load","wide":true},
-    {"expect":[{"selector":"#count","text":"5"},{"selector":"#rows .row","count":5}],"caption":"There are five issues. Which are mine?","click":"#mine","focus":"#rows"},
-    {"expect":[{"selector":"#count","text":"2"},{"selector":"#rows .row","count":2},{"selector":"#rows .id:first-child","count":2}],"caption":"Both of my tasks are here.","click":"#all","wide":true},
-    {"expect":[{"selector":"#count","text":"5"},{"selector":"#rows .row","count":5}],"caption":"One click restores the team view."}
+    {
+      "expect": [
+        {
+          "selector": "#count",
+          "text": "0"
+        }
+      ],
+      "caption": "Start with an empty board.",
+      "click": "#load",
+      "wide": true
+    },
+    {
+      "expect": [
+        {
+          "selector": "#count",
+          "text": "5"
+        },
+        {
+          "selector": "#rows .row",
+          "count": 5
+        },
+        {
+          "selector": "#rows .row:nth-child(1) .id",
+          "text": "WEB-43"
+        },
+        {
+          "selector": "#rows .row:nth-child(2) .id",
+          "text": "WEB-42"
+        },
+        {
+          "selector": "#rows .row:nth-child(3) .id",
+          "text": "WEB-38"
+        },
+        {
+          "selector": "#rows .row:nth-child(4) .id",
+          "text": "WEB-35"
+        },
+        {
+          "selector": "#rows .row:nth-child(5) .id",
+          "text": "WEB-32"
+        }
+      ],
+      "caption": "There are five issues. Which are mine?",
+      "click": "#mine",
+      "focus": "#rows"
+    },
+    {
+      "expect": [
+        {
+          "selector": "#count",
+          "text": "2"
+        },
+        {
+          "selector": "#rows .row",
+          "count": 2
+        },
+        {
+          "selector": "#rows .row:nth-child(1) .id",
+          "text": "WEB-43"
+        },
+        {
+          "selector": "#rows .row:nth-child(2) .id",
+          "text": "WEB-35"
+        }
+      ],
+      "caption": "Both of my tasks are here.",
+      "click": "#all",
+      "wide": true
+    },
+    {
+      "expect": [
+        {
+          "selector": "#count",
+          "text": "5"
+        },
+        {
+          "selector": "#rows .row",
+          "count": 5
+        },
+        {
+          "selector": "#rows .row:nth-child(1) .id",
+          "text": "WEB-43"
+        },
+        {
+          "selector": "#rows .row:nth-child(2) .id",
+          "text": "WEB-42"
+        },
+        {
+          "selector": "#rows .row:nth-child(3) .id",
+          "text": "WEB-38"
+        },
+        {
+          "selector": "#rows .row:nth-child(4) .id",
+          "text": "WEB-35"
+        },
+        {
+          "selector": "#rows .row:nth-child(5) .id",
+          "text": "WEB-32"
+        }
+      ],
+      "caption": "One click restores the team view."
+    }
   ]
 }
