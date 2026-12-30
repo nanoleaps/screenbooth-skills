@@ -15,7 +15,7 @@ Use Node 22+ on Apple silicon with macOS 15+. Resolve paths from this SKILL.md. 
 
 ## When a Screen Booth MCP server is already connected
 
-Use the existing tools if they match the request. Start with `screenbooth_doctor`. For the sample use `screenbooth_sample`. For approved screenshots use `screenbooth_walkthrough` only when the user has configured a dedicated input folder. Supply the title and steps. Keep the returned project handle in this session. Use `screenbooth_inspect` before editing, validate with `screenbooth_edit`, apply the approved changes to a copy, then run `screenbooth_deliver`. Review the result as above. Never enable live capture or change client settings merely to satisfy a screenshot request. Live agent capture requires a separate development build.
+Use the existing tools if they match the request. Start with `screenbooth_doctor`. For the sample use `screenbooth_sample`. For approved screenshots use `screenbooth_walkthrough` only when the user has configured a dedicated input folder. Supply the title and steps. Keep the returned project handle in this session. Use `screenbooth_inspect` before editing, validate with `screenbooth_edit`, apply the approved changes to a copy, then run `screenbooth_deliver`. Review the result as above. Never enable live capture or change client settings merely to satisfy a screenshot request. Experimental single-window capture requires Screen Booth 0.17.0 or later, macOS 15.2 or later and an explicit request to record. Use only an approved, isolated test window and follow the [MCP capture instructions](https://github.com/nanoleaps/screenbooth-skills/tree/main/mcp#choose-optional-capabilities).
 
 ## Try the fictional project
 
